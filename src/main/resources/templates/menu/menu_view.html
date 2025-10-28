@@ -1,0 +1,43 @@
+<div th:fragment="content">
+    <div class="container my-5">
+
+        <!-- Header -->
+        <div class="text-center mb-5">
+            <h1 class="fw-bold">Nuestro Menú</h1>
+            <p class="text-muted">Descubre nuestra selección de platos preparados con ingredientes frescos y de la mejor calidad</p>
+        </div>
+
+        <!-- Categorías -->
+        <div class="d-flex justify-content-center gap-3 mb-5 flex-wrap">
+            <button class="btn btn-principal text-white rounded-pill px-4" data-category="bebidas">Bebidas</button>
+            <button class="btn btn-outline-principal rounded-pill px-4" data-category="entradas">Entradas</button>
+            <button class="btn btn-outline-principal rounded-pill px-4" data-category="platos">Platos Principales</button>
+            <button class="btn btn-outline-principal rounded-pill px-4" data-category="postres">Postres</button>
+            <button class="btn btn-outline-secondary rounded-pill px-4" data-category="all">Todos</button>
+        </div>
+
+        <!-- Items -->
+        <div class="row g-4">
+            <div class="col-md-4"
+                 th:each="p : ${platos}"
+                 th:attr="data-category=${p.categoria.nombre.toLowerCase()}, id='item' + ${p.id}">
+                <div class="card shadow-sm border-0 h-100 menu-card">
+                    <div class="position-relative">
+                        <img th:src="@{/imagenes/platos/{img}(img=${p.foto})}" th:alt="${p.nombre}" class="card-img-top" />
+                    </div>
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title fw-bold" th:text="${p.nombre}">Nombre Plato</h5>
+                        <p class="card-text text-muted flex-grow-1" th:text="${p.descripcion}">Descripción del plato</p>
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="fw-bold text-danger fs-5" th:text="${p.precio} + ' $'">0.00 $</span>
+                            <span class="badge bg-success" th:text="${p.disponible} ? 'Disponible' : 'No Disponible'">Disponible</span>
+                        </div>
+                        <button class="btn btn-add-to-cart w-100 mt-auto">
+                            <i class="fas fa-plus me-2"></i>Agregar al Pedido
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

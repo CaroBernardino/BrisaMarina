@@ -1,0 +1,122 @@
+<div th:fragment="content">
+    <section class="content-header">
+        <div class="container-fluid">
+            <div class="row py-2">
+                <div class="col-sm-6 px-5 pt-3">
+                    <h4>
+                        <i class="fa-solid fa-file-lines text-sandy"></i>
+                        <span class="text-principal fw-bold">Gestión de Reportes de Contacto</span>
+                    </h4>
+                    <p class="text-muted ps-2">Revisa y responde a las consultas enviadas por los usuarios.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="content">
+        <div class="container-fluid px-5">
+            <div class="row g-4">
+                <div class="col-md-4" th:each="r : ${reportes}">
+                    <div class="card shadow-lg border-0 rounded-3 h-100">
+                        <div class="card-header text-white" style="background-color: #006d5b;">
+                            <h5 class="card-title mb-0">
+                                <i class="fa-solid fa-user me-2"></i>
+                                <span th:text="${r.nombre}">Nombre Usuario</span>
+                            </h5>
+                        </div>
+
+                        <div class="card-body">
+                            <h6 class="text-muted fw-bold mb-3" th:text="${r.asunto}">Asunto del mensaje</h6>
+
+                            <p class="mb-1">
+                                <i class="fa-solid fa-envelope me-2 text-primary"></i>
+                                <strong>Correo:</strong> <span th:text="${r.correo}">correo@example.com</span>
+                            </p>
+                            <p class="mb-3">
+                                <i class="fa-solid fa-phone me-2 text-primary"></i>
+                                <strong>Teléfono:</strong> <span th:text="${r.telefono ?: 'N/A'}">00000000</span>
+                            </p>
+
+                            <hr class="my-3">
+
+                            <p class="fw-semibold text-dark mb-2">Mensaje:</p>
+                            <div class="p-2 border rounded-3 bg-light" style="max-height: 100px; overflow-y: auto;">
+                                <span class="text-muted" th:text="${r.mensaje}">Mensaje completo del reporte...</span>
+                            </div>
+                        </div>
+
+                        <div class="card-footer text-end bg-light border-top">
+                            <button class="btn btn-success btn-sm btn-responder px-3"
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#responderModal"
+                                    th:data-id="${r.id}"
+                                    th:data-correo="${r.correo}"
+                                    th:data-asunto="${r.asunto}">
+                                <i class="fa-solid fa-reply me-1"></i> Responder
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="modal fade" id="responderModal" tabindex="-1" aria-labelledby="responderModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <form th:action="@{/contacto/enviar-respuesta}" method="post">
+                    <div class="modal-header bg-success text-white">
+                        <h5 class="modal-title" id="responderModalLabel">Responder Mensaje</h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+
+                    <div class="modal-body">
+                        <input type="hidden" id="reporteId" name="idReporte">
+                        <input type="hidden" id="destinatarioCorreo" name="destinatarioCorreo">
+
+                        <div class="mb-3">
+                            <label for="asuntoOriginal" class="form-label">Asunto (Original):</label>
+                            <input type="text" id="asuntoOriginal" class="form-control" disabled>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="asuntoRespuesta" class="form-label">Asunto de la Respuesta:</label>
+                            <input type="text" id="asuntoRespuesta" name="asunto" class="form-control" required
+                                   placeholder="Re: Su consulta">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="cuerpoRespuesta" class="form-label">Mensaje:</label>
+                            <textarea id="cuerpoRespuesta" name="cuerpo" class="form-control" rows="5" required
+                                      placeholder="Escriba su respuesta aquí..."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="submit" class="btn btn-success">Enviar Respuesta</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const responderModal = document.getElementById('responderModal');
+
+            responderModal.addEventListener('show.bs.modal', function(event) {
+                const button = event.relatedTarget;
+                const idReporte = button.getAttribute('data-id');
+                const correo = button.getAttribute('data-correo');
+                const asunto = button.getAttribute('data-asunto');
+
+                // Rellenar inputs del modal
+                document.getElementById('reporteId').value = idReporte;
+                document.getElementById('destinatarioCorreo').value = correo;
+                document.getElementById('asuntoOriginal').value = asunto;
+                document.getElementById('asuntoRespuesta').value = 'Re: ' + asunto;
+            });
+        });
+    </script>
+</div>

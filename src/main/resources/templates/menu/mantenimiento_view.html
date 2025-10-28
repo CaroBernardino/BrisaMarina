@@ -1,0 +1,298 @@
+<div th:fragment="content">
+    <!-- Encabezado -->
+    <div class="header-section bg-gradient-primary rounded-bottom shadow-sm mb-4">
+        <div class="container py-4">
+            <div class="d-flex justify-content-between align-items-center">
+                <div class="text-white">
+                    <h2 class="fw-bold mb-1">Gestión de Menú</h2>
+                    <small class="opacity-75">Administra los platos del restaurante</small>
+                </div>
+                <button class="btn btn-light btn-hover-lift" data-bs-toggle="modal" data-bs-target="#nuevoPlatoModal">
+                    <i class="bi bi-plus-circle me-2"></i> Nuevo Plato
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Filtro de categorías -->
+        <div class="mb-4">
+            <h5 class="mb-3 text-dark">Filtrar por categoría:</h5>
+            <div class="d-flex flex-wrap gap-2" role="group">
+                <button type="button" class="btn btn-category active" data-category="all">Todas</button>
+                <button type="button" class="btn btn-category" data-category="bebidas">Bebidas</button>
+                <button type="button" class="btn btn-category" data-category="entradas">Entradas</button>
+                <button type="button" class="btn btn-category" data-category="comida">Platos Principales</button>
+                <button type="button" class="btn btn-category" data-category="postres">Postres</button>
+            </div>
+        </div>
+
+        <!-- Tabla de platos -->
+        <div class="card shadow-sm border-0 mb-4">
+            <div class="card-header">
+                <h5 class="mb-0">Listado de Platos</h5>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                        <tr>
+                            <th class="ps-4">Foto</th>
+                            <th>Nombre</th>
+                            <th>Descripción</th>
+                            <th>Precio</th>
+                            <th>Categoría</th>
+                            <th>Estado</th>
+                            <th ></th>
+                            <th ></th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:if="${#lists.isEmpty(platos)}">
+                            <td colspan="7" class="text-center">No hay platos disponibles</td>
+                        </tr>
+
+                        <tr th:each="p : ${platos}" th:attr="data-category=${p.categoria.nombre.toLowerCase()}">
+                            <td class="ps-4">
+                                <img th:src="@{/imagenes/platos/{img}(img=${p.foto})}"
+                                     th:alt="${p.nombre}"
+                                     class="img-thumbnail"
+                                     style="width: 60px; height: 60px;" />
+                            </td>
+                            <td th:text="${p.nombre}">Nombre</td>
+                            <td th:text="${p.descripcion}">Descripción</td>
+                            <td th:text="${p.precio} + ' $'">0.00 $</td>
+                            <td th:text="${p.categoria.nombre}">Categoría</td>
+                            <td th:text="${p.disponible} ? 'Disponible' : 'No'">Activo/Inactivo</td>
+                            <td class="text-center">
+                                <a role="button"
+                                   class="text-primary btn-editar"
+                                   th:data-id="${p.id}"
+                                   data-bs-toggle="modal"
+                                   data-bs-target="#editarPlatoModal"
+                                   title="Modificar registro">
+                                    <i class="fa-solid fa-edit"></i>
+                                </a>
+                            </td>
+                            <td class="text-center">
+                                <a data-bs-toggle="modal"
+                                   data-bs-target="#eliminarModal"
+                                   class="text-danger" role="button"
+                                   th:data-id="${p.id}"
+                                   data-placement="top"
+                                   title="Eliminar registro">
+                                    <i class="fa-solid fa-trash"></i>
+                                </a>
+                            </td>
+                        </tr>
+
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Resumen inferior -->
+        <div class="row g-3 mb-5">
+            <div class="col-md-3 col-sm-6">
+                <div class="stats-card p-3 bg-white rounded shadow-sm border-0 h-100">
+                    <div class="d-flex align-items-center">
+                        <div class="stats-icon bg-primary bg-opacity-10 text-primary rounded-circle p-3 me-3">
+                            <i class="bi bi-egg-fried"></i>
+                        </div>
+                        <div>
+                            <h4 class="mb-0">15</h4>
+                            <small class="text-muted">Total Platos</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3 col-sm-6">
+                <div class="stats-card p-3 bg-white rounded shadow-sm border-0 h-100">
+                    <div class="d-flex align-items-center">
+                        <div class="stats-icon bg-success bg-opacity-10 text-success rounded-circle p-3 me-3">
+                            <i class="bi bi-check-circle"></i>
+                        </div>
+                        <div>
+                            <h4 class="mb-0">12</h4>
+                            <small class="text-muted">Disponibles</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3 col-sm-6">
+                <div class="stats-card p-3 bg-white rounded shadow-sm border-0 h-100">
+                    <div class="d-flex align-items-center">
+                        <div class="stats-icon bg-info bg-opacity-10 text-info rounded-circle p-3 me-3">
+                            <i class="bi bi-currency-dollar"></i>
+                        </div>
+                        <div>
+                            <h4 class="mb-0">$15.25</h4>
+                            <small class="text-muted">Precio Promedio</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3 col-sm-6">
+                <div class="stats-card p-3 bg-white rounded shadow-sm border-0 h-100">
+                    <div class="d-flex align-items-center">
+                        <div class="stats-icon bg-warning bg-opacity-10 text-warning rounded-circle p-3 me-3">
+                            <i class="bi bi-grid"></i>
+                        </div>
+                        <div>
+                            <h4 class="mb-0">4</h4>
+                            <small class="text-muted">Categorías</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Nuevo Plato -->
+    <div class="modal fade" id="nuevoPlatoModal" tabindex="-1" aria-labelledby="agregarPlatoModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content shadow-2xl border-0 rounded-4 overflow-hidden">
+                <form th:action="@{/menu/crear}" method="post" th:object="${nuevoPlato}" enctype="multipart/form-data">
+                    <div class="modal-header text-white shadow-sm" style="background: linear-gradient(90deg, #006d5b, #009879);">
+                        <h5 class="modal-title" id="agregarPlatoModalLabel">
+                            <i class="fa-solid fa-circle-plus me-2"></i> Agregar Plato
+                        </h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                    </div>
+
+                    <div class="modal-body bg-white">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold text-teal-700">Nombre del plato</label>
+                                <input type="text" name="nombre" class="form-control" placeholder="Ej: Paella Valenciana" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold text-teal-700">Precio ($)</label>
+                                <input type="number" name="precio" step="0.01" min="0" class="form-control" placeholder="0.00" required>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label fw-semibold text-teal-700">Descripción</label>
+                                <textarea name="descripcion" rows="3" class="form-control" placeholder="Describe los ingredientes y preparación..."></textarea>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label fw-semibold text-teal-700">Imagen del plato</label>
+                                <input type="file" name="archivo" class="form-control" accept="image/*">
+                            </div>
+                            <div class="col-md-6">
+                                <select th:field="*{categoria.id}" class="form-select" required>
+                                    <option value="">Seleccione una categoría</option>
+                                    <option th:each="c : ${categorias}" th:value="${c.id}" th:text="${c.nombre}"></option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold text-teal-700">Disponible</label>
+                                <div class="form-check form-switch">
+                                    <input type="checkbox" name="disponible" class="form-check-input" id="platoDisponible" checked>
+                                    <label class="form-check-label" for="platoDisponible">Sí</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="modal-footer" style="background-color: #f7f7f7;">
+                        <button type="button" class="btn text-white" style="background-color: #ff6b35;" data-bs-dismiss="modal">
+                            <i class="fa-solid fa-xmark me-1"></i> Cancelar
+                        </button>
+                        <button type="submit" class="btn text-white" style="background-color: #006d5b;">
+                            <i class="fa-solid fa-floppy-disk me-1"></i> Guardar
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Editar Plato -->
+    <div class="modal fade" id="editarPlatoModal" tabindex="-1" aria-labelledby="editarPlatoModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content shadow-2xl border-0 rounded-4 overflow-hidden">
+                <form th:action="@{/menu/editar}" th:object="${nuevoPlato}" method="post" enctype="multipart/form-data">
+
+                    <!-- Header -->
+                    <div class="modal-header text-white shadow-sm" style="background: linear-gradient(90deg, #006d5b, #009879);">
+                        <h5 class="modal-title" id="editarPlatoModalLabel">
+                            <i class="fa-solid fa-pen-to-square me-2"></i> Editar Plato
+                        </h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                    </div>
+
+                    <!-- Body -->
+                    <div class="modal-body bg-white">
+                        <div class="row g-3">
+                            <input type="hidden" th:field="*{id}" id="editarId" />
+
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold text-teal-700">Nombre del plato</label>
+                                <input type="text" th:field="*{nombre}" class="form-control" id="editarNombre" required />
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold text-teal-700">Precio ($)</label>
+                                <input type="number" th:field="*{precio}" step="0.01" min="0" class="form-control" id="editarPrecio" required />
+                            </div>
+
+                            <div class="col-12">
+                                <label class="form-label fw-semibold text-teal-700">Descripción</label>
+                                <textarea th:field="*{descripcion}" rows="3" class="form-control" id="editarDescripcion"></textarea>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold text-teal-700">Categoría</label>
+                                <select th:field="*{categoria.id}" class="form-select" id="editarCategoria" required>
+                                    <option value="">Seleccione una categoría</option>
+                                    <option th:each="c : ${categorias}" th:value="${c.id}" th:text="${c.nombre}"></option>
+                                </select>
+                            </div>
+                        </div> <!-- Cierra correctamente row g-3 -->
+                    </div> <!-- Cierra modal-body -->
+
+                    <!-- Footer -->
+                    <div class="modal-footer" style="background-color: #f7f7f7;">
+                        <button type="button" class="btn text-white" style="background-color: #ff6b35;" data-bs-dismiss="modal">
+                            <i class="fa-solid fa-xmark me-1"></i> Cancelar
+                        </button>
+                        <button type="submit" class="btn text-white" style="background-color: #006d5b;">
+                            <i class="fa-solid fa-floppy-disk me-1"></i> Guardar Cambios
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal dar de baja // eliminar-->
+    <div class="modal fade" id="eliminarModal" tabindex="-1">
+        <div class="modal-dialog">
+            <form method="post" action="/menu/darDeBaja">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Eliminar Plato</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <p>¿Estás seguro de eliminar este plato?</p>
+                        <input type="hidden" name="idPlato" id="idPlatoEliminar">
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="submit" class="btn btn-danger">Eliminar</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="/js/plato.js"></script>
+</div>
+
+

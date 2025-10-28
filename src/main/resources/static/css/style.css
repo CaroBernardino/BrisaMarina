@@ -1,0 +1,323 @@
+/* Variables globales */
+:root {
+    --color-sandy: #F4A460;
+    --color-tomato: #FF6347;
+    --color-principal: #478d84; /* azul marino verdoso */
+}
+
+/* Reset y fuentes */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    padding-top: 80px;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main { flex: 1; }
+
+/* Navbar */
+.navbar {
+    backdrop-filter: blur(6px);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+.custom-navbar {
+    background: linear-gradient(90deg, rgba(71,141,132,0.95) 0%, rgba(64,123,162,0.95) 100%);
+}
+
+.navbar-brand {
+    color: #fff !important;
+    font-weight: bold;
+    font-size: 1.8rem;
+}
+
+.nav-link {
+    color: #fff !important;
+    font-weight: 500;
+    position: relative;
+}
+
+.nav-link::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 2px;
+    left: 0;
+    bottom: -4px;
+    background-color: var(--color-sandy);
+    transition: width 0.3s;
+}
+
+.nav-link:hover::after { width: 100%; }
+
+.navbar .fa-user {
+    transition: 0.2s;
+}
+
+.navbar .fa-user:hover {
+    color: var(--color-sandy);
+    transform: scale(1.1);
+}
+
+/* Hero Section */
+.hero-section {
+    height: 80vh;
+    position: relative;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.hero-section img {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+/* ----- Botones personalizados (azul marino) ----- */
+.btn-principal {
+    background-color: var(--color-principal);
+    border: none;
+    border-radius: 30px;
+    padding: 10px 25px;
+    font-weight: bold;
+    color: #fff;
+    transition: 0.3s;
+}
+
+.btn-principal:hover {
+    background-color: #3a726b; /* tono más oscuro */
+    color: #fff;
+}
+
+.btn-outline-principal {
+    border: 2px solid var(--color-principal);
+    border-radius: 30px;
+    padding: 10px 25px;
+    font-weight: bold;
+    color: var(--color-principal);
+    background: transparent;
+    transition: 0.3s;
+}
+
+.btn-outline-principal:hover {
+    background-color: var(--color-principal);
+    color: #fff;
+}
+
+/* Carrusel */
+.carousel-item { height: 80vh; }
+
+.carousel-caption {
+    background-color: transparent;
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+}
+
+/* Secciones */
+.about-section, .contact-section { padding: 80px 0; }
+.about-section { background-color: #f9f9f9; }
+
+/* Títulos de sección */
+.section-title {
+    position: relative;
+    margin-bottom: 40px;
+    font-weight: bold;
+}
+
+.section-title:after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 4px;
+    background: var(--color-principal);
+    margin-top: 15px;
+}
+
+/* Imágenes */
+.img-fluid { max-width: 100%; height: auto; border-radius: 10px; }
+
+/* Contact Cards */
+.card h5 { font-weight: 600; }
+.card i { color: var(--color-principal); margin-bottom: 10px; }
+
+/* Footer */
+footer {
+    background-color: var(--color-principal);
+    color: #fff;
+    padding: 15px 0;
+    text-align: center;
+    font-weight: 500;
+}
+
+/* ----- Estilos tabla tipo dashboard (Usuarios) ----- */
+.table {
+    border-collapse: separate;
+    border-spacing: 0 10px;
+}
+
+.table thead th {
+    border: none;
+    color: #6b7280;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+}
+
+.table tbody tr {
+    background: #fff;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    border-radius: 10px;
+    transition: all 0.2s ease-in-out;
+}
+
+.table tbody td {
+    border: none;
+    vertical-align: middle;
+    padding: 15px;
+}
+
+/* Usuario + correo */
+.table tbody td:first-child {
+    font-weight: 600;
+    color: #111827;
+}
+.table tbody td:first-child small {
+    display: block;
+    color: #6b7280;
+    font-size: 0.8rem;
+}
+
+/* Badges */
+.badge {
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    padding: 0.5em 0.8em;
+}
+
+.bg-admin {
+    background-color: rgba(244,164,96,0.2);
+    color: var(--color-sandy);
+}
+
+.bg-mesero {
+    background-color: rgba(71,141,132,0.2);
+    color: var(--color-principal);
+}
+
+.bg-cocina {
+    background-color: rgba(34,197,94,0.2);
+    color: #15803d;
+}
+
+.bg-cliente {
+    background-color: rgba(107,114,128,0.15);
+    color: #4b5563;
+}
+
+/* Estado */
+.badge.estado-activo {
+    background-color: rgba(34,197,94,0.15);
+    color: #15803d;
+}
+.badge.estado-inactivo {
+    background-color: rgba(239,68,68,0.15);
+    color: #b91c1c;
+}
+
+/* Íconos de acciones */
+.table .fa-lock,
+.table .fa-edit,
+.table .fa-trash {
+    font-size: 1rem;
+    cursor: pointer;
+    transition: transform 0.2s ease-in-out, color 0.2s;
+}
+
+.table .fa-lock:hover   { color: var(--color-principal); transform: scale(1.2); }
+.table .fa-edit:hover   { color: var(--color-sandy); transform: scale(1.2); }
+.table .fa-trash:hover  { color: var(--color-tomato); transform: scale(1.2); }
+
+/* ===== ESTILOS PARA EL MENÚ ===== */
+
+/* Estilos para las tarjetas del menú */
+.menu-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden;
+}
+
+.menu-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1) !important;
+}
+
+.menu-card .card-img-top {
+    height: 200px;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.menu-card:hover .card-img-top {
+    transform: scale(1.05);
+}
+
+/* Botón de agregar al carrito con color naranja */
+.btn-add-to-cart {
+    background-color: var(--color-sandy);
+    border: none;
+    color: #fff;
+    font-weight: 600;
+    padding: 10px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.btn-add-to-cart:hover {
+    background-color: #e6954a; /* Tonos más oscuro del naranja */
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(244, 164, 96, 0.3);
+}
+
+/* Efectos para los botones de categoría */
+.btn-outline-principal, .btn-outline-secondary {
+    transition: all 0.3s ease;
+}
+
+.btn-outline-principal:hover, .btn-outline-secondary:hover {
+    transform: translateY(-2px);
+}
+
+/* Badges decorativos en las imágenes del menú */
+.menu-card .badge {
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.4em 0.8em;
+}
+
+/* Responsive para pantallas pequeñas - Menú */
+@media (max-width: 768px) {
+    .d-flex.justify-content-center.gap-3 {
+        gap: 10px !important;
+    }
+
+    .btn {
+        padding: 8px 16px;
+        font-size: 0.9rem;
+    }
+
+    .menu-card .card-img-top {
+        height: 180px;
+    }
+}
